@@ -422,6 +422,29 @@ strong { font-weight: 600; color: var(--text); }
 .bp-notes h3 { font: 600 1.15rem/1.25 var(--font-display); }
 .bp-notes p { margin-top: 8px; color: var(--muted); font-size: 0.96rem; }
 
+/* Side project */
+.project-shots {
+    margin-top: clamp(28px, 4vw, 44px);
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: clamp(16px, 2.5vw, 28px);
+}
+.project-shots figure { margin: 0; }
+.project-shots img {
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    background: var(--surface);
+}
+.project-shots figcaption { margin-top: 10px; color: var(--muted); font-size: 0.92rem; }
+.project-stack { margin-top: clamp(28px, 4vw, 40px); }
+.project-links { margin-top: 24px; }
+@media (max-width: 640px) {
+    .project-shots { grid-template-columns: 1fr; }
+}
+
 /* Toolkit */
 .toolkit { margin-top: clamp(32px, 5vw, 48px); display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px 40px; }
 .tool-group h3 { font-size: 0.95rem; color: var(--muted); font-weight: 500; margin-bottom: 12px; }

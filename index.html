@@ -58,6 +58,7 @@
                 <a href="#what-i-do">What I do</a>
                 <a href="#experience">Experience</a>
                 <a href="#featured">Featured</a>
+                <a href="#projects">Projects</a>
                 <a href="#toolkit">Toolkit</a>
             </nav>
             <a href="#contact" class="btn btn-primary btn-sm header-cta">Say hello</a>
@@ -314,8 +315,81 @@
             </div>
         </section>
 
+        <!-- SIDE PROJECT -->
+        <section class="section" id="projects">
+            <div class="container">
+                <div class="platform-head">
+                    <div class="reveal">
+                        <h2 class="section-title">ParkPulse, my side project</h2>
+                        <p class="section-sub">A real-time smart parking app I designed, built and run myself. Sensor events stream from a Spring Boot API to every open browser, spaces change colour the moment a car arrives, and two people booking the same space at once can never both win.</p>
+                    </div>
+                    <dl class="build-stats reveal">
+                        <div><dt>garages, live</dt><dd>3</dd></div>
+                        <div><dt>API endpoints</dt><dd>26</dd></div>
+                        <div><dt>automated tests</dt><dd>280+</dd></div>
+                    </dl>
+                </div>
+
+                <div class="project-shots reveal">
+                    <figure>
+                        <img src="images/parkpulse-map.webp" alt="ParkPulse live floor map: free spaces in green, occupied in red, with free, occupied and reserved counts above" width="1600" height="1075" loading="lazy">
+                        <figcaption>Live floor map, drawn to scale with Konva: click a free space to book it, or a taken one to be told when it frees up.</figcaption>
+                    </figure>
+                    <figure>
+                        <img src="images/parkpulse-garages.webp" alt="ParkPulse garages page: three garages in Noida, Gurugram and New Delhi on an OpenStreetMap, each with its free spaces and price" width="1600" height="1075" loading="lazy">
+                        <figcaption>Three garages on an OpenStreetMap (Leaflet), coloured by how many spaces are free right now.</figcaption>
+                    </figure>
+                </div>
+
+                <div class="bp-notes">
+                    <article class="reveal">
+                        <h3>Live everywhere</h3>
+                        <p>STOMP over WebSocket, a topic per floor, heartbeats and reconnect with backoff; only the changed space re-renders.</p>
+                    </article>
+                    <article class="reveal">
+                        <h3>No double booking</h3>
+                        <p>Optimistic locking for "now" and a PostgreSQL exclusion constraint for slots up to a week ahead, proven by a 20-thread test.</p>
+                    </article>
+                    <article class="reveal">
+                        <h3>Pay and check in</h3>
+                        <p>Rates per garage, a simulated checkout with GST receipts, and a QR pass the attendant scans with a phone camera.</p>
+                    </article>
+                    <article class="reveal">
+                        <h3>Alerts that find you</h3>
+                        <p>Your hold started, ends in 2 minutes or moved: pushed to your own queue, plus "tell me when this space is free".</p>
+                    </article>
+                    <article class="reveal">
+                        <h3>Secure by default</h3>
+                        <p>Optional sign-in with Spring Security and JWT, an admin role for rates and the simulator, and rate-limited writes.</p>
+                    </article>
+                    <article class="reveal">
+                        <h3>Looks ahead</h3>
+                        <p>A 12-hour occupancy forecast from the last week's sensor history, and live charging sessions on EV bays.</p>
+                    </article>
+                    <article class="reveal">
+                        <h3>Never down</h3>
+                        <p>When the free API sleeps, the same logic runs in the browser on demo data. Installable as an app, and opens offline.</p>
+                    </article>
+                    <article class="reveal">
+                        <h3>Shipped properly</h3>
+                        <p>GitHub Actions runs unit, Testcontainers and Playwright tests before every deploy to Pages, Render and Neon.</p>
+                    </article>
+                </div>
+
+                <ul class="chips project-stack reveal" aria-label="Built with">
+                    <li>React 19</li><li>TypeScript</li><li>Redux Toolkit</li><li>Material UI</li><li>Konva.js</li><li>Leaflet</li><li>Java 21</li><li>Spring Boot</li><li>Spring Security</li><li>PostgreSQL</li><li>WebSocket (STOMP)</li><li>Apache Kafka</li><li>Docker</li><li>GitHub Actions</li><li>Playwright</li>
+                </ul>
+
+                <div class="hero-actions project-links reveal">
+                    <a href="https://sristi27-sys.github.io/parkpulse/" class="btn btn-primary" target="_blank" rel="noopener">Try it live <span aria-hidden="true">→</span></a>
+                    <a href="https://github.com/Sristi27-sys/parkpulse" class="btn btn-ghost" target="_blank" rel="noopener">Source code</a>
+                    <a href="https://parkpulse-api-65o4.onrender.com/api/swagger-ui.html" class="btn btn-ghost" target="_blank" rel="noopener">API docs</a>
+                </div>
+            </div>
+        </section>
+
         <!-- TOOLKIT -->
-        <section class="section" id="toolkit">
+        <section class="section section-alt" id="toolkit">
             <div class="container">
                 <h2 class="section-title reveal">My toolkit</h2>
                 <div class="toolkit">
