@@ -451,10 +451,16 @@ strong { font-weight: 600; color: var(--text); }
     background: var(--surface);
 }
 .project-shots figcaption { margin-top: 10px; color: var(--muted); font-size: 0.92rem; }
+.project-next { margin-top: clamp(28px, 4vw, 44px); padding-top: 18px; border-top: 1px solid var(--border); }
+.project-next h3 { font: 600 1.15rem/1.25 var(--font-display); }
+.project-next ul { margin-top: 12px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px clamp(24px, 3vw, 40px); }
+.project-next li { position: relative; padding-left: 18px; color: var(--muted); font-size: 0.96rem; }
+.project-next li::before { content: ""; position: absolute; left: 0; top: 0.7em; width: 8px; height: 2px; background: var(--accent); }
 .project-stack { margin-top: clamp(28px, 4vw, 40px); }
 .project-links { margin-top: 24px; }
 @media (max-width: 640px) {
     .project-shots { grid-template-columns: 1fr; }
+    .project-next ul { grid-template-columns: 1fr; }
 }
 
 /* Toolkit */
