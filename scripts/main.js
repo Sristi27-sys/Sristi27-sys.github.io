@@ -47,6 +47,25 @@ if ("IntersectionObserver" in window) {
     reveals.forEach((el) => el.classList.add("visible"));
 }
 
+// ParkPulse demo: loads and plays only while on screen, and never by itself for reduced motion.
+// Once the visitor pauses it, it stays paused.
+const demo = document.getElementById("parkpulseDemo");
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+if (demo && !reduceMotion && "IntersectionObserver" in window) {
+    let pausedByVisitor = false;
+    let autoPausing = false;
+    demo.addEventListener("pause", () => { if (!autoPausing) pausedByVisitor = true; autoPausing = false; });
+    demo.addEventListener("play", () => { pausedByVisitor = false; });
+    new IntersectionObserver(([entry]) => {
+        if (entry.isIntersecting && !pausedByVisitor) {
+            demo.play().catch(() => {});
+        } else if (!entry.isIntersecting && !demo.paused) {
+            autoPausing = true;
+            demo.pause();
+        }
+    }, { threshold: 0.4 }).observe(demo);
+}
+
 // Copy email to clipboard
 const copyBtn = document.getElementById("copyEmail");
 copyBtn.addEventListener("click", async () => {

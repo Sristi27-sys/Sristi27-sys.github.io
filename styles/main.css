@@ -423,6 +423,18 @@ strong { font-weight: 600; color: var(--text); }
 .bp-notes p { margin-top: 8px; color: var(--muted); font-size: 0.96rem; }
 
 /* Side project */
+.project-demo { margin: clamp(28px, 4vw, 44px) auto 0; max-width: 960px; }
+.project-demo video {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1024 / 720;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    background: var(--surface);
+}
+.project-demo figcaption { margin-top: 10px; color: var(--muted); font-size: 0.92rem; }
 .project-shots {
     margin-top: clamp(28px, 4vw, 44px);
     display: grid;
